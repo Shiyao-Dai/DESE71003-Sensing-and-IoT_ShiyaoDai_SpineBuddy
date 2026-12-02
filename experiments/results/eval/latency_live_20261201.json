@@ -1,0 +1,159 @@
+{
+  "source": "code/data/raw/live_*.csv robot_echo rows, latency_ms = PC command publish -> robot status echo with same t_ms (round trip via broker, PC clock)",
+  "files": [
+    "live_20261130_233609.csv",
+    "live_20261130_234321.csv",
+    "live_20261130_235040.csv",
+    "live_20261201_000247.csv",
+    "live_20261201_000703.csv",
+    "live_20261201_014010.csv"
+  ],
+  "robot_cmd_rows": 16,
+  "robot_echo_rows": 16,
+  "per_command": {
+    "upright": {
+      "n": 10,
+      "median_ms": 396.0,
+      "min_ms": 113.0,
+      "max_ms": 556.0
+    },
+    "nod": {
+      "n": 2,
+      "median_ms": 326.0,
+      "min_ms": 315.0,
+      "max_ms": 337.0
+    },
+    "slouch": {
+      "n": 3,
+      "median_ms": 196.0,
+      "min_ms": 137.0,
+      "max_ms": 558.0
+    },
+    "shake": {
+      "n": 1,
+      "median_ms": 71.0,
+      "min_ms": 71.0,
+      "max_ms": 71.0
+    }
+  },
+  "overall": {
+    "n": 16,
+    "median_ms": 343.5,
+    "min_ms": 71.0,
+    "max_ms": 558.0
+  },
+  "echoes": [
+    {
+      "file": "live_20261130_233609.csv",
+      "pc_ms": 1796081770305,
+      "fusion_state": "BASELINE",
+      "command": "upright",
+      "latency_ms": 412.0
+    },
+    {
+      "file": "live_20261130_234321.csv",
+      "pc_ms": 1796082202619,
+      "fusion_state": "BASELINE",
+      "command": "upright",
+      "latency_ms": 172.0
+    },
+    {
+      "file": "live_20261130_235040.csv",
+      "pc_ms": 1796082642153,
+      "fusion_state": "BASELINE",
+      "command": "upright",
+      "latency_ms": 556.0
+    },
+    {
+      "file": "live_20261130_235040.csv",
+      "pc_ms": 1796082980163,
+      "fusion_state": "SLOUCH_ALERT",
+      "command": "nod",
+      "latency_ms": 315.0
+    },
+    {
+      "file": "live_20261130_235040.csv",
+      "pc_ms": 1796083042133,
+      "fusion_state": "MONITOR",
+      "command": "upright",
+      "latency_ms": 350.0
+    },
+    {
+      "file": "live_20261201_000247.csv",
+      "pc_ms": 1796083368162,
+      "fusion_state": "BASELINE",
+      "command": "upright",
+      "latency_ms": 320.0
+    },
+    {
+      "file": "live_20261201_000703.csv",
+      "pc_ms": 1796083624288,
+      "fusion_state": "BASELINE",
+      "command": "upright",
+      "latency_ms": 444.0
+    },
+    {
+      "file": "live_20261201_000703.csv",
+      "pc_ms": 1796084522019,
+      "fusion_state": "SLOUCH_ALERT",
+      "command": "nod",
+      "latency_ms": 337.0
+    },
+    {
+      "file": "live_20261201_000703.csv",
+      "pc_ms": 1796084567096,
+      "fusion_state": "MONITOR",
+      "command": "upright",
+      "latency_ms": 526.0
+    },
+    {
+      "file": "live_20261201_000703.csv",
+      "pc_ms": 1796086039516,
+      "fusion_state": "SIT_TOO_LONG",
+      "command": "slouch",
+      "latency_ms": 558.0
+    },
+    {
+      "file": "live_20261201_000703.csv",
+      "pc_ms": 1796086475742,
+      "fusion_state": "AWAY",
+      "command": "upright",
+      "latency_ms": 487.0
+    },
+    {
+      "file": "live_20261201_014010.csv",
+      "pc_ms": 1796089215159,
+      "fusion_state": "AWAY",
+      "command": "upright",
+      "latency_ms": 380.0
+    },
+    {
+      "file": "live_20261201_014010.csv",
+      "pc_ms": 1796089508845,
+      "fusion_state": "SIT_TOO_LONG",
+      "command": "slouch",
+      "latency_ms": 196.0
+    },
+    {
+      "file": "live_20261201_014010.csv",
+      "pc_ms": 1796089538683,
+      "fusion_state": "SEVERE",
+      "command": "shake",
+      "latency_ms": 71.0
+    },
+    {
+      "file": "live_20261201_014010.csv",
+      "pc_ms": 1796089553842,
+      "fusion_state": "AWAY",
+      "command": "upright",
+      "latency_ms": 113.0
+    },
+    {
+      "file": "live_20261201_014010.csv",
+      "pc_ms": 1796089643097,
+      "fusion_state": "SIT_TOO_LONG",
+      "command": "slouch",
+      "latency_ms": 137.0
+    }
+  ]
+}

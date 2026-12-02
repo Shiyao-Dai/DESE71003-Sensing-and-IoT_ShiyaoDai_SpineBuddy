@@ -1,0 +1,10 @@
+# Requires Python 3.9-3.12 (recommended: conda env with python=3.11). MediaPipe 0.10.14 does not install on Python 3.13.
+opencv-python>=4.9
+mediapipe==0.10.14
+paho-mqtt>=2.0
+influxdb-client>=1.43
+numpy<2
+scikit-learn
+pandas
+joblib
+matplotlib

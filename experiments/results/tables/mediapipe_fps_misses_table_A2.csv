@@ -1,0 +1,5 @@
+pair_label,mediapipe_fps,movenet_fps,mediapipe_n,movenet_n,mp_miss_nose,mp_miss_left_ear,mp_miss_right_ear,mp_miss_left_shoulder,mp_miss_right_shoulder,mv_miss_nose,mv_miss_left_ear,mv_miss_right_ear,mv_miss_left_shoulder,mv_miss_right_shoulder
+"Brighter, default",25.714285714285715,25.781981018580403,1539,1543,0,0,0,0,0,297,94,376,241,595
+"Darker, left",19.059083157789146,19.04204630945415,1140,1139,0,0,0,0,0,518,296,1076,362,247
+"Brighter, right",25.679152604671366,25.731854030209867,1537,1540,1,1,1,1,1,165,841,67,301,279
+"Brighter, right (repeat)",25.782411816799506,25.814967668632725,1543,1545,0,0,0,0,0,251,783,182,475,243

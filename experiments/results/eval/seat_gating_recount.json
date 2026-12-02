@@ -1,0 +1,33 @@
+{
+  "cutoff_deg": 35.0,
+  "match": "nearest seat pc_recv_ms to camera ts_ms; seat off when seat_on == 0",
+  "sessions": {
+    "204925": {
+      "stand_alarms": 750,
+      "stand_alarms_removed": 627,
+      "slouch_frames": 1506,
+      "slouch_alarms_removed": 202
+    },
+    "210901": {
+      "stand_alarms": 1833,
+      "stand_alarms_removed": 1055,
+      "slouch_frames": 1618,
+      "slouch_alarms_removed": 325
+    },
+    "220811": {
+      "stand_alarms": 60,
+      "stand_alarms_removed": 48,
+      "slouch_frames": 757,
+      "slouch_alarms_removed": 5
+    }
+  },
+  "total": {
+    "stand_alarms": 2643,
+    "stand_alarms_removed": 1730,
+    "slouch_frames": 3881,
+    "slouch_alarms_removed": 532
+  },
+  "stand_alarms_removed_fraction": 0.6546,
+  "slouch_suppressed_fraction": 0.1371,
+  "slouch_alarms_removed_before_spreader": 527
+}

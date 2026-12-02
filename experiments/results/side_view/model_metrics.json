@@ -1,0 +1,46 @@
+{
+  "evaluation": "leave_one_round_out",
+  "view": "side",
+  "prediction": "single_frame",
+  "rounds": 12,
+  "samples": 38115,
+  "feature_function": "posture_train.features_from_landmarks",
+  "models": "posture_train.new_sklearn_model knn and random_forest",
+  "labels": "upright and slouch only",
+  "random_forest": {
+    "accuracy": 0.8486685032139578,
+    "slouch_recall": 0.9196087626448717,
+    "upright_false_alarm_rate": 0.19699844747283077,
+    "n_correct": 32347,
+    "n_samples": 38115,
+    "n_slouch_detected": 13727,
+    "n_slouch": 14927,
+    "n_false_alarms": 4568,
+    "n_upright": 23188
+  },
+  "knn": {
+    "accuracy": 0.748812803358258,
+    "slouch_recall": 0.782608695652174,
+    "upright_false_alarm_rate": 0.27294290150077627,
+    "n_correct": 28541,
+    "n_samples": 38115,
+    "n_slouch_detected": 11682,
+    "n_slouch": 14927,
+    "n_false_alarms": 6329,
+    "n_upright": 23188,
+    "n_neighbors": 15,
+    "algorithm": "brute"
+  },
+  "rounded_to_3_decimals": {
+    "random_forest": {
+      "accuracy": 0.849,
+      "slouch_recall": 0.920,
+      "upright_false_alarm_rate": 0.197
+    },
+    "knn": {
+      "accuracy": 0.749,
+      "slouch_recall": 0.783,
+      "upright_false_alarm_rate": 0.273
+    }
+  }
+}

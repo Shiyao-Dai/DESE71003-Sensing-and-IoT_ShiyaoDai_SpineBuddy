@@ -1,0 +1,37 @@
+{
+  "method": "relative",
+  "threshold_deg": 13.0,
+  "comparison": "slouch if angle_deg - baseline_deg >= 13.0",
+  "selection": "highest slouch recall among upright false-alarm < 0.05",
+  "trained_on": [
+    "probe_20261122_003615",
+    "probe_20261122_010526",
+    "probe_20261122_180540",
+    "probe_20261122_181435",
+    "probe_20261122_214431",
+    "probe_20261123_001201"
+  ],
+  "pooled_n": 1313,
+  "pooled_false_alarm": 0.049922,
+  "pooled_slouch_recall": 0.532738,
+  "baseline_rule": "Median of the 1 s window medians in the baseline segment, after dropping 3 s at each edge. Rounds with no baseline segment use the upright_back median and are marked.",
+  "baseline_source": {
+    "probe_20261122_003615": "upright_back",
+    "probe_20261122_010526": "upright_back",
+    "probe_20261122_180540": "baseline",
+    "probe_20261122_181435": "baseline",
+    "probe_20261122_214431": "baseline",
+    "probe_20261123_001201": "baseline"
+  },
+  "baseline_deg": {
+    "probe_20261122_003615": 20.03,
+    "probe_20261122_010526": 22.59,
+    "probe_20261122_180540": 26.37,
+    "probe_20261122_181435": 25.72,
+    "probe_20261122_214431": 24.01,
+    "probe_20261123_001201": 24.26
+  },
+  "windows": "1 s median, drop 3 s at each segment edge",
+  "frozen_on": "2026-11-23",
+  "tonight": "Apply this threshold only. Do not re-select on the D3 round."
+}

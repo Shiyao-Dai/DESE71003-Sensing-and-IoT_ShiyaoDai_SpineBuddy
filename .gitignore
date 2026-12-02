@@ -1,0 +1,31 @@
+# Credentials and local env (keep the examples)
+secrets.h
+.env
+.env.readonly
+.env.*
+!.env.example
+!.env.readonly.example
+
+# Build and cache
+.pio/
+.vscode/
+__pycache__/
+*.pyc
+*.pid
+
+# Logs, media, local helpers
+*.log
+*.mp4
+*.mov
+*.webm
+*.jpg
+*.jpeg
+local_only/
+# data/ also covers data/raw/ and data/side_view/
+data/
+system/mosquitto/passwd
+live_frame.jpg
+live_frame.tmp
+live_label.txt
+**/snapshots/
+experiments/sample/out/

@@ -1,0 +1,8 @@
+# Python 3.9-3.12 recommended (MediaPipe 0.10.14 does not install on 3.13).
+opencv-python>=4.9
+mediapipe==0.10.14
+paho-mqtt>=2.0
+numpy<2
+Pillow
+matplotlib
+pyserial
