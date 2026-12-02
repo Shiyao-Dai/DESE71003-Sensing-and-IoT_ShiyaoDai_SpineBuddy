@@ -20,7 +20,7 @@ Side-view posture capture with MediaPipe Pose.
 - `seat_fsr_monitor.py`, `camera_io.py` are small helpers for the chair sensors and camera.
 
 ## analysis/
-- `probe_collect.py` runs one scripted collection round with timed parts and beep cues (timetable in Appendix A, Table A3).
+- `probe_collect.py` runs one scripted collection round with timed parts and beep cues (timetable in Appendix A, Table A2).
 - `eval_accuracy.py` scores rounds in 1 s windows, sweeps thresholds and evaluates the frozen relative rule (Appendix B).
 - `gate_b_check.py` runs a live three-step side-camera check (camera rows are not counted while the seat reads 0). It is not the source of the Appendix C seat-gating numbers; those come from `seat_gating_recount.py`.
 - `latency_from_influx.py` measures robot command round-trip time (Appendix C).
@@ -36,7 +36,7 @@ Side-view posture capture with MediaPipe Pose.
 - `side_view/` side-view classifier metrics.
 - `tables/` numeric tables behind the report:
   - [`heldout_rounds_table_I.csv`](results/tables/heldout_rounds_table_I.csv): all four held-out rounds (Table I and Table B1), including Rounds 1–2, with the absolute 37.5° contrast.
-  - [`mediapipe_fps_misses_table_A2.csv`](results/tables/mediapipe_fps_misses_table_A2.csv): MediaPipe frame rate and landmark misses (Table A2), with MoveNet for comparison.
+  - [`mediapipe_fps_misses_table_A1.csv`](results/tables/mediapipe_fps_misses_table_A1.csv): MediaPipe frame rate and landmark misses (Table A1), with MoveNet for comparison.
   - [`session_rates_table_C1.csv`](results/tables/session_rates_table_C1.csv): seat and camera rates per 19 Nov session (Table C1).
   - [`clock_offset_fig_C1.csv`](results/tables/clock_offset_fig_C1.csv): clock offset and drift for session 20261119_210901 and the 10-session totals (Fig. C1, Table C1).
 
