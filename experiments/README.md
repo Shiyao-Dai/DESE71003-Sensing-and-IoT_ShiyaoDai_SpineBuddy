@@ -20,7 +20,7 @@ Side-view posture capture with MediaPipe Pose.
 - `seat_fsr_monitor.py`, `camera_io.py` are small helpers for the chair sensors and camera.
 
 ## analysis/
-- `probe_collect.py` runs one scripted collection round with timed parts and beep cues (timetable in Appendix A, Table A2).
+- `probe_collect.py` runs one scripted collection round with timed parts and beep cues (timetable in Appendix A, Table A3).
 - `eval_accuracy.py` scores rounds in 1 s windows, sweeps thresholds and evaluates the frozen relative rule (Appendix B).
 - `gate_b_check.py` runs a live three-step side-camera check (camera rows are not counted while the seat reads 0). It is not the source of the Appendix C seat-gating numbers; those come from `seat_gating_recount.py`.
 - `latency_from_influx.py` measures robot command round-trip time (Appendix C).
