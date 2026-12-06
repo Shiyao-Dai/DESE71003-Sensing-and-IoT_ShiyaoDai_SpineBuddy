@@ -55,12 +55,19 @@ cd system/esp32b_robot
 pio run -t upload
 ```
 
-Start the broker, then the live pipeline (Python 3.9–3.12; see `system/pc_pipeline/requirements.txt`):
+The broker refuses anonymous clients. From the repository root, create the local password file. It stays gitignored:
 
 ```text
-mosquitto -c system/mosquitto/mosquitto.conf
+mosquitto_passwd -c system/mosquitto/passwd <user>
+```
 
-cd system/pc_pipeline
+`mosquitto.conf` names that file `passwd`, which Mosquitto resolves from the working directory. Start the broker from `system/mosquitto`, then start the live pipeline (Python 3.9–3.12; see `system/pc_pipeline/requirements.txt`):
+
+```text
+cd system/mosquitto
+mosquitto -c mosquitto.conf
+
+cd ../pc_pipeline
 python live_pipeline.py --drive-robot
 python live_pipeline.py --drive-robot --demo-timers
 ```
@@ -81,7 +88,7 @@ python -m unittest test_fusion_state.py
 | Result | Script | File |
 | --- | --- | --- |
 | Frozen slouch rule: relative angle ≥ +13.0° | `experiments/analysis/eval_accuracy.py` | `experiments/results/eval/frozen_threshold.json` |
-| Held-out probe accuracy 0.848 and 1.000 (24 Nov rounds) | `experiments/analysis/eval_accuracy.py`, `experiments/analysis/daily_qa.py` | `experiments/results/qa/2026-11-24.md` |
+| Held-out accuracy, Rounds 1–2: 0.730 and 0.996; all four rounds: 0.730, 0.996, 0.848, 1.000 | `experiments/analysis/eval_accuracy.py` | `experiments/results/tables/heldout_rounds_table_I.csv` |
 | Command-to-echo latency, 16/16 pairs, median 343.5 ms, min 71 ms, max 558 ms | derived from live pipeline logs | `experiments/results/eval/latency_live_20261201.json` |
 | Side-view rounds 1-12, 38115 scored frames, 81877159 bytes | `experiments/collection/posture_train.py` | `experiments/results/side_view/rounds.csv` |
 | Side-view leave-one-round-out, 38115 frames: random forest 0.849, kNN 0.749 | `experiments/collection/posture_train.py` | `experiments/results/side_view/model_metrics.json` |

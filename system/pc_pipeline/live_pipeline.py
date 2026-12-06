@@ -133,7 +133,10 @@ _fonts = {}
 def font(path, size):
     key = (path, size)
     if key not in _fonts:
-        _fonts[key] = ImageFont.truetype(path, size)
+        try:
+            _fonts[key] = ImageFont.truetype(path, size)
+        except OSError:
+            _fonts[key] = ImageFont.load_default()
     return _fonts[key]
 
 

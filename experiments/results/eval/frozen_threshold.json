@@ -3,7 +3,7 @@
   "threshold_deg": 13.0,
   "comparison": "slouch if angle_deg - baseline_deg >= 13.0",
   "selection": "highest slouch recall among upright false-alarm < 0.05",
-  "trained_on": [
+  "calibration_rounds": [
     "probe_20261122_003615",
     "probe_20261122_010526",
     "probe_20261122_180540",
@@ -33,5 +33,5 @@
   },
   "windows": "1 s median, drop 3 s at each segment edge",
   "frozen_on": "2026-11-23",
-  "tonight": "Apply this threshold only. Do not re-select on the D3 round."
+  "calibration_rounds_note": "Rounds used to choose the 13.0 degree threshold. They are not the held-out rounds."
 }

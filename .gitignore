@@ -21,8 +21,12 @@ __pycache__/
 *.jpg
 *.jpeg
 local_only/
-# data/ also covers data/raw/ and data/side_view/
+# data/ covers data/raw/, data/side_view/ and any nested data/ folder
 data/
+# The one committed chair export used by heldout_three_condition.py
+!experiments/data/
+experiments/data/*
+!experiments/data/seat_influx_20261123_1730.csv
 system/mosquitto/passwd
 live_frame.jpg
 live_frame.tmp

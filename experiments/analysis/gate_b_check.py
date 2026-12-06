@@ -199,7 +199,10 @@ def draw(frame, title, detail, left_seconds):
         from PIL import Image, ImageDraw, ImageFont
         import numpy as np
 
-        font = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 32)
+        try:
+            font = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 32)
+        except OSError:
+            font = ImageFont.load_default()
         image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         pen = ImageDraw.Draw(image)
         y = 16

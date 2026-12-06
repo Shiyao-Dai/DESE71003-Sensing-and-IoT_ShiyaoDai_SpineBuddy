@@ -1,0 +1,2 @@
+session_id,frames_total,frames_with_hip_angle,rule
+20261119_210901,11097,692,hip_visibility >= 0.5

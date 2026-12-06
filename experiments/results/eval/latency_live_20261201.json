@@ -1,5 +1,7 @@
 {
-  "source": "code/data/raw/live_*.csv robot_echo rows, latency_ms = PC command publish -> robot status echo with same t_ms (round trip via broker, PC clock)",
+  "source": "Robot-echo rows from local live-session logs written by system/pc_pipeline/live_pipeline.py. latency_ms is the laptop clock from command publish to the robot status echo with the same t_ms (broker round trip, not servo travel).",
+  "raw_csvs": "local only, not in this repository",
+  "derivation_script": "not included",
   "files": [
     "live_20261130_233609.csv",
     "live_20261130_234321.csv",
