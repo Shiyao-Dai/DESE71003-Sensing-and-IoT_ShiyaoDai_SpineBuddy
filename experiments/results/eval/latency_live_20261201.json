@@ -10,6 +10,15 @@
     "live_20261201_000703.csv",
     "live_20261201_014010.csv"
   ],
+  "session_durations_s": {
+    "live_20261130_233609.csv": 364.153,
+    "live_20261130_234321.csv": 61.162,
+    "live_20261130_235040.csv": 683.929,
+    "live_20261201_000247.csv": 118.884,
+    "live_20261201_000703.csv": 2888.154,
+    "live_20261201_014010.csv": 442.255
+  },
+  "total_duration_min": 76.0,
   "robot_cmd_rows": 16,
   "robot_echo_rows": 16,
   "per_command": {

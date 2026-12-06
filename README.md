@@ -1,6 +1,6 @@
 # Spine Buddy
 
-A desk posture monitor for Imperial College module **DESE71003 Sensing and Internet of Things**. A side camera and chair pressure sensors agree on slouch or long sitting, and a small desk robot gives a quiet physical nudge. Author: Shiyao Dai.
+A desk posture monitor for Imperial College module **DESE71003 Sensing and Internet of Things**. Slouch is judged from the side-camera ear–shoulder angle together with seat and backrest pressure, sitting time is counted from the seat sensor, and a desk robot nods or bends to remind the user. Author: Shiyao Dai.
 
 ## Repository layout
 
@@ -37,11 +37,12 @@ Never commit real credentials. Copy the examples and fill them in locally:
 ```text
 system/esp32a_seat/.env.example            ->  .env
 system/esp32a_seat/include/secrets.example.h  ->  include/secrets.h
-Copy the example env beside servo_ui.py onto .env in that same folder.
 system/esp32b_robot/include/secrets.example.h ->  include/secrets.h
 system/pc_pipeline/.env.example            ->  .env
 system/pc_pipeline/.env.readonly.example   ->  .env.readonly
 ```
+
+For the robot servo UI, copy `system/esp32b_robot/tools/.env.example` to `.env` in the same folder.
 
 The `.env` and `secrets.h` files are gitignored.
 

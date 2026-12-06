@@ -1,0 +1,6 @@
+view,posture,mean_upright_deg,mean_slouch_deg,delta_deg,n_frames,source_file
+unlabelled,upright_vs_slouch,21.26,25.76,4.49,1539,mediapipe_lite_2026-11-08.csv
+left_dark,upright_vs_slouch,24.18,25.13,0.95,1140,mediapipe_lite_2026-11-08_left_dark.csv
+left_dark_180603,upright_vs_slouch,25.65,25.05,-0.6,1141,mediapipe_lite_2026-11-08_left_dark_180603.csv
+right,upright_vs_slouch,24.5,25.3,0.79,1536,mediapipe_lite_2026-11-08_right.csv
+right_173954,upright_vs_slouch,22.47,26.14,3.67,1543,mediapipe_lite_2026-11-08_right_173954.csv
