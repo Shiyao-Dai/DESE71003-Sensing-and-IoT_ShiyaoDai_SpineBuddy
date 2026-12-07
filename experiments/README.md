@@ -1,58 +1,81 @@
 ﻿# Experiments
 
-Scripts and results behind the report's data collection, threshold choice and held-out tests. The live system itself is in `../system/`.
+This folder contains the scripts and results used as evidence in the report. It covers three steps: recording posture data, choosing the slouch rule and its threshold, and testing that rule. The code that runs the live system is in `../system/`.
 
-## Layout
+This page describes what each file is. The exact values are inside the files. Some file names still carry table numbers from earlier drafts; the "In the report" column gives the current numbering.
 
-```
+## Folder structure
+
+```text
 experiments/
-├── collection/   # camera posture capture and early classifier work
-├── analysis/     # scripted rounds, evaluation, latency and figures
-├── results/      # outputs used in the report (numbers and plots only)
-└── sample/       # small downsampled data for running the scripts
+  collection/   scripts used to record posture with the camera, and the early machine-learning tests
+  analysis/     scripts that run the test rounds, score them, and make the figures and tables
+  data/         chair sensor readings used to score the first two validation rounds
+  results/      the outputs the report uses (numbers and plots only)
+    eval/         accuracy and threshold results, the final threshold, robot reply times
+    figures/      timeline and posture-pattern figures
+    qa/           a data-quality note for each collection day, kept as written at the time
+    side_view/    results of the machine-learning classifiers
+    tables/       one CSV behind each report table or figure
+  sample/       a small extract of real data so the scripts can be run
 ```
 
 ## collection/
-Side-view posture capture with MediaPipe Pose.
-- `side_v2.py` computes the ear–shoulder angle from the side camera.
-- `posture_side.py`, `posture_collect_side.py`, `posture_live_side.py`, `posture_logger.py` record and label side-view sessions.
-- `posture_train.py`, `posture_train_side.py` train the single-frame classifiers (random forest, kNN) compared in Appendix A.
-- `seat_fsr_monitor.py`, `camera_io.py` are small helpers for the chair sensors and camera.
+
+| File | What it is | In the report |
+| --- | --- | --- |
+| `side_v2.py` | Calculates the ear–shoulder angle from the side camera. This angle is the camera input to the slouch rule. | Camera method |
+| `posture_side.py`, `posture_collect_side.py`, `posture_live_side.py`, `posture_logger.py` | Record side-view sessions and label each posture. | Camera method |
+| `posture_train.py`, `posture_train_side.py` | Train the machine-learning classifiers (random forest and kNN) that were compared with the angle rule. | Appendix A, Table A2 |
+| `seat_fsr_monitor.py`, `camera_io.py` | Small helper scripts for reading the chair sensors and the camera. | — |
 
 ## analysis/
-- `probe_collect.py` runs one scripted collection round with timed parts and beep cues (timetable in Appendix A, Table A3).
-- `eval_accuracy.py` scores rounds in 1 s windows, sweeps thresholds and evaluates the frozen relative rule (Appendix B).
-- `gate_b_check.py` runs a live three-step side-camera check (camera rows are not counted while the seat reads 0). It is not the source of the Appendix C seat-gating numbers; those come from `seat_gating_recount.py`.
-- The Appendix C 16-pair result (median 343.5 ms) is `results/eval/latency_live_20261201.json`. It was derived from robot-echo rows in local live CSVs written by `../system/pc_pipeline/live_pipeline.py`. Those raw CSVs are not in this repository, and the derivation script is not included. `latency_from_influx.py` measures a different interval: fusion state change to robot acknowledgement, read from InfluxDB. It is not the source of that 16-pair summary.
-- `seat_gating_recount.py` recounts the 19 Nov seat-gating test at 35° from the raw camera and seat trials, including the slouch frames removed before the spreader card (Appendix C).
-- `logged_hours.py` totals logged time and logging days across all timestamped CSV logs under one folder.
-- `daily_qa.py` produces the per-day data quality notes.
-- `make_figs_v2.py` draws the timeline, per-label and angle-vs-backrest figures.
-- `heldout_three_condition.py` scores the four held-out rounds with the full live rule: relative angle ≥ 13.0° AND seat pressed AND backrest empty (hysteresis on > 800, off < 500), on the same 1 s windows as Table I. A round is not scored if its chair samples are more than 1 s from any scored frame; gaps are not filled.
-- `heldout_chair_snapshots.py` exports the one chair reading saved per segment for the four held-out rounds and checks it against the posture of that segment.
 
-## results/
-- `eval/` metrics, confusion matrices, threshold sweeps, `frozen_threshold.json` and latency results.
-- `figures/` timeline and posture-pattern figures with their summary tables.
-- `qa/` daily data quality notes (21–24 Nov 2026).
-- `side_view/` side-view classifier metrics.
-- `tables/` numeric tables behind the report:
-  - [`heldout_rounds_table_I.csv`](results/tables/heldout_rounds_table_I.csv): all four held-out rounds (Table I and Table B1), including Rounds 1–2, with the absolute 37.5° contrast.
-  - [`heldout_rounds_three_condition.csv`](results/tables/heldout_rounds_three_condition.csv): Table I three-condition column (R1–R2). All four held-out rounds, angle-only scores next to the full three-condition rule. R1–R2 (23 Nov) are scored with the full rule from the continuous InfluxDB `seat` measurement (10 Hz, every scored frame within 50 ms of a chair sample), exported to [`data/seat_influx_20261123_1730.csv`](data/seat_influx_20261123_1730.csv) (timestamp, seat_raw, back_raw, rx_ms; 18000 rows). The default alignment is on `timestamp_ms`. Aligning on `rx_ms` instead (`--clock rx_ms`) gives identical R1–R2 accuracy, false-alarm, recall, confusion counts, backrest-empty share and segment results; the max alignment gap changes (R1 50 → 100 ms, R2 50 → 961 ms, both < 1 s) and the R2 seat-pressed share moves from 0.99948 to 0.99965. R3–R4 (24 Nov) keep the angle-only scores only: InfluxDB logging was not running that night, so the only chair readings are one snapshot per segment.
-  - [`heldout_chair_snapshots.csv`](results/tables/heldout_chair_snapshots.csv): Table B2. The per-segment seat and backrest snapshot readings for all four held-out rounds, with pressed (> 800), released (< 500) or between, and whether each fits its segment's posture. All 24 segments fit.
-  - [`mediapipe_fps_misses_table_A1.csv`](results/tables/mediapipe_fps_misses_table_A1.csv): MediaPipe frame rate and landmark misses (Table A1), with MoveNet for comparison.
-  - [`session_rates_table_C1.csv`](results/tables/session_rates_table_C1.csv): seat and camera rates per 19 Nov session (Table C1).
-  - [`clock_offset_fig_C1.csv`](results/tables/clock_offset_fig_C1.csv): clock offset and drift for session 20261119_210901 and the 10-session totals (Fig. C1, Table C1).
-  - [`fsr_18nov_table_B2.csv`](results/tables/fsr_18nov_table_B2.csv): 18 Nov seat and backrest summaries. The lowest steady pressed backrest reading is 2366. File name kept from an earlier draft; backs Fig. A1 (not Table B2).
-  - [`hip_visibility_210901.csv`](results/tables/hip_visibility_210901.csv): hip angle present on 692 of 11097 frames in session 20261119_210901.
+| File | What it is | In the report |
+| --- | --- | --- |
+| `probe_collect.py` | Runs one scripted test round. The user holds each posture for a fixed time, guided by beeps. | Appendix A, Table A3 |
+| `frontside_angle_delta.py` | Compares how much the angle changes when filmed from the front side and from the side. | Choice of camera position |
+| `eval_accuracy.py` | Scores the calibration rounds second by second, tries different thresholds, and tests the final rule. | Appendix B |
+| `heldout_three_condition.py` | Scores the four validation rounds with the full rule: angle, seat pressed and backrest empty. | Table I |
+| `heldout_chair_snapshots.py` | Exports the chair reading saved for each posture in the validation rounds and checks that it fits the posture. | Appendix B, Table B1 |
+| `seat_gating_recount.py` | Counts how often the seat sensor wrongly read "empty" while the user was sitting, before and after the spreader card was added. | Chair sensor method |
+| `make_figs_v2.py` | Draws the timeline and posture-pattern figures. | Appendix B |
+| `daily_qa.py` | Writes the data-quality note for each collection day. | — |
+| `logged_hours.py` | Adds up how long, and on how many days, data were logged. | — |
+| `gate_b_check.py` | A quick live check of the side camera together with the seat sensor. No report figure comes from it. | — |
+| `latency_from_influx.py` | Measures the time from a posture change to the robot's reply, using the database. The robot reply result in the report does not come from this script. | — |
+
+The robot reply result (Appendix C, Table C1) was taken from the live logs written by `../system/pc_pipeline/live_pipeline.py`. Those logs, and the short script used to summarise them, are not in this repository. The summary is saved as `results/eval/latency_live_20261201.json`.
+
+## data/
+
+| File | What it is | In the report |
+| --- | --- | --- |
+| `seat_influx_20261123_1730.csv` | Seat and backrest readings recorded continuously during Rounds 1–2. They allow these two rounds to be scored with the full rule. | Table I, three-condition column |
+
+## results/tables/
+
+| File | What it is | In the report |
+| --- | --- | --- |
+| `heldout_rounds_table_I.csv` | Results of each validation round using the angle alone. It also keeps an older comparison column that the report does not use. | Table I; Appendix B, Table B2 and Figs. B5–B6 |
+| `heldout_rounds_three_condition.csv` | The same rounds scored with the full rule. Rounds 3–4 only have angle-based results, because chair data were not being logged that evening. | Table I, three-condition column |
+| `heldout_chair_snapshots.csv` | The chair reading saved for each posture in the validation rounds, and whether it fits that posture. | Appendix B, Table B1 |
+| `mediapipe_fps_misses_table_A1.csv` | Camera frame rate and how often keypoints were missed, for MediaPipe and for MoveNet. | Appendix A, Table A1 |
+| `frontside_angle_delta.csv` | How much the angle changed when filmed from the front side. | Choice of camera position |
+| `fsr_18nov_table_B2.csv` | Seat and backrest readings from the first chair sensor test. | Appendix A, Fig. A5 |
+| `hip_visibility_210901.csv` | How often the side camera could see the hip during one live session. This is why the angle uses only the ear and shoulder. | Appendix C, Table C1 |
+| `session_rates_table_C1.csv` | How often seat and camera data arrived in each live session. | Appendix C, Table C2 |
+| `clock_offset_fig_C1.csv` | The time difference between the laptop clock and the chair board clock. | Appendix C, Fig. C1 |
 
 ## sample/
-Downsampled real data (angle and pressure only, at most 200 rows per file) so the analysis scripts run end to end. See the main `README.md`, section Sample data.
 
-## Flow
-1. Record a round with `analysis/probe_collect.py` while `../system/pc_pipeline/influx_bridge.py` logs camera and chair data to InfluxDB.
+A shortened extract of real recordings (angle and pressure only) so the analysis scripts can be run. See "Sample data" in the main `README.md`.
+
+## How the files were used, in order
+
+1. Record a test round with `analysis/probe_collect.py`, while `../system/pc_pipeline/influx_bridge.py` saves the camera and chair data to the database.
 2. Check the day's data with `analysis/daily_qa.py`.
-3. Score rounds and choose or test the threshold with `analysis/eval_accuracy.py`.
-4. Draw figures with `analysis/make_figs_v2.py`.
+3. Score the rounds and choose or test the threshold with `analysis/eval_accuracy.py`.
+4. Draw the figures with `analysis/make_figs_v2.py`.
 
-Raw data, photos and video are not included for privacy; see `../docs/data_access.md`.
+Raw data, photos and videos are not included, for privacy. See `../docs/data_access.md`.

@@ -4,14 +4,15 @@ A desk posture monitor for Imperial College module **DESE71003 Sensing and Inter
 
 ## Repository layout
 
-- `system/esp32a_seat/` — ESP32-A firmware: seat and backrest FSR readings published over MQTT.
-- `system/esp32b_robot/` — ESP32-B firmware: desk robot pose and face, driven by MQTT state commands, plus a servo test UI.
-- `system/pc_pipeline/` — live fusion, UI, InfluxDB bridge, and unit tests.
-- `system/mosquitto/` — example broker configuration (no password file).
-- `experiments/collection/` — camera and seat logging or training scripts used during method development.
-- `experiments/analysis/` — labelled-probe collection, accuracy evaluation, daily QA, and latency scripts.
-- `experiments/results/` — frozen threshold, probe accuracy, latency summaries, QA notes, and overview figures (no raw frames).
-- `docs/data_access.md` — InfluxDB measurement names and the single-writer rule (no tokens).
+```text
+system/          the working system
+  esp32a_seat/     code for the chair board (seat and backrest sensors)
+  esp32b_robot/    code for the desk robot board, plus a servo test tool
+  pc_pipeline/     laptop program: camera, posture rule, robot commands, data logging, tests
+  mosquitto/       example settings for the message broker
+experiments/     the scripts and results behind the report (see experiments/README.md)
+docs/            what is stored in the database and why raw data is not shared
+```
 
 ## Behaviour
 
@@ -84,15 +85,26 @@ cd system/pc_pipeline
 python -m unittest test_fusion_state.py
 ```
 
-## Report numbers
+## Where to check each part of the report
 
-| Result | Script | File |
-| --- | --- | --- |
-| Frozen slouch rule: relative angle ≥ +13.0° | `experiments/analysis/eval_accuracy.py` | `experiments/results/eval/frozen_threshold.json` |
-| Held-out accuracy, Rounds 1–2: 0.730 and 0.996; all four rounds: 0.730, 0.996, 0.848, 1.000 | `experiments/analysis/eval_accuracy.py` | `experiments/results/tables/heldout_rounds_table_I.csv` |
-| Command-to-echo latency, 16/16 pairs, median 343.5 ms, min 71 ms, max 558 ms | derived from live pipeline logs | `experiments/results/eval/latency_live_20261201.json` |
-| Side-view rounds 1-12, 38115 scored frames, 81877159 bytes | `experiments/collection/posture_train.py` | `experiments/results/side_view/rounds.csv` |
-| Side-view leave-one-round-out, 38115 frames: random forest 0.849, kNN 0.749 | `experiments/collection/posture_train.py` | `experiments/results/side_view/model_metrics.json` |
+The exact values are in the files below; open the file for the part you want to check.
+
+| Part of the report | Open this file |
+| --- | --- |
+| Why the camera is at the side, not the front | `experiments/results/tables/frontside_angle_delta.csv` |
+| Angle rule compared with machine learning (Appendix A, Table A2) | `experiments/results/side_view/model_metrics.json` |
+| Camera frame rate and missed keypoints (Appendix A, Table A1) | `experiments/results/tables/mediapipe_fps_misses_table_A1.csv` |
+| First chair sensor test (Appendix A, Fig. A5) | `experiments/results/tables/fsr_18nov_table_B2.csv` |
+| Effect of the spreader card on false empty-seat readings | `experiments/results/eval/seat_gating_recount.json` |
+| The final slouch threshold | `experiments/results/eval/frozen_threshold.json` |
+| Threshold tests in the calibration rounds (Appendix B) | `experiments/results/eval/` |
+| Results of the four validation rounds (Table I; Appendix B, Table B2) | `experiments/results/tables/heldout_rounds_table_I.csv` and `heldout_rounds_three_condition.csv` |
+| Chair readings saved in the validation rounds (Appendix B, Table B1) | `experiments/results/tables/heldout_chair_snapshots.csv` |
+| Robot command replies (Appendix C, Table C1) | `experiments/results/eval/latency_live_20261201.json` |
+| Hip visibility in the side view (Appendix C, Table C1) | `experiments/results/tables/hip_visibility_210901.csv` |
+| Clock difference between laptop and chair board (Appendix C, Fig. C1) | `experiments/results/tables/clock_offset_fig_C1.csv` |
+| Seat and camera data rates (Appendix C, Table C2) | `experiments/results/tables/session_rates_table_C1.csv` |
+| The live system's states and rules | `system/pc_pipeline/fusion_state.py` |
 
 ## Data
 
